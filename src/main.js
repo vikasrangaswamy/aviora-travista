@@ -450,7 +450,7 @@ function looper(trigger, run, onStop) {
     { t: '16:40', m: 'Sunset at Vembanad Lake — photos shared' },
     { t: '19:30', m: 'Dinner done. Medical kit restocked ✓' },
   ];
-  const make = (it) => h('div', 'notif', `<span class="app"><img src="${BASE}media/brand/emblem.png" alt=""></span><div class="txt"><div class="row"><b>Track My Tour</b><span>${it.t}</span></div><p>${esc(it.m)}</p></div>`);
+  const make = (it) => h('div', 'notif', `<span class="app"><img src="${BASE}media/brand/app-icon.svg" alt=""></span><div class="txt"><div class="row"><b>Track My Tour</b><span>${it.t}</span></div><p>${esc(it.m)}</p></div>`);
   const layout = () => $$('.notif', stack).forEach((n, i) => n.setAttribute('data-pos', String(Math.min(i, 3))));
   let k = 0;
   const push = () => {

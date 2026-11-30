@@ -1,5 +1,5 @@
 /* ==========================================================
-   Aviora Travista — design tokens (dark, monochrome; logo is the only gold)
+   Aviora Travista — design tokens (dark, monochrome; logo is white; navy and teal only in the app icon and boarding pass)
    ========================================================== */
 :root {
   --bg: #0A0A0A;
@@ -87,7 +87,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .nav.is-solid { background: rgba(10,10,10,.72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom-color: var(--line); }
 .nav-inner { height: var(--nav-h); display: flex; align-items: center; justify-content: space-between; }
 .nav-left { display: flex; align-items: center; gap: 28px; }
-.nav-logo img { height: 42px; width: auto; }
+.nav-logo { flex-shrink: 0; }
+.nav-logo img { height: 36px; width: auto; }
 .nav-links { position: relative; display: flex; gap: 2px; }
 .nav-links a { position: relative; z-index: 1; height: 36px; padding: 0 13px; display: inline-flex; align-items: center; border-radius: 9999px; font-size: 14px; color: var(--soft); white-space: nowrap; transition: color .2s; }
 .nav-links a:hover, .nav-links a.is-active { color: #fff; }
@@ -102,7 +103,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* ---------- Intro ---------- */
 .intro { position: fixed; inset: 0; z-index: 300; background: var(--bg); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; }
-.intro-mark { width: 120px; opacity: 0; transform: translateY(12px); }
+.intro-mark { width: 120px; height: auto; opacity: 0; transform: translateY(12px); }
 .intro-bar { width: 120px; height: 2px; background: #222; border-radius: 2px; overflow: hidden; }
 .intro-bar span { display: block; height: 100%; width: 0; background: #fff; }
 .no-js .intro, .reduced .intro { display: none; }
@@ -374,7 +375,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* Footer */
 .footer { border-top: 1px solid var(--line); }
 .footer-grid { padding-top: 48px; padding-bottom: 40px; display: grid; grid-template-columns: minmax(0, 2fr) repeat(4, minmax(0, 1fr)); gap: 32px; }
-.footer-grid img { height: 56px; width: auto; }
+.footer-grid img { height: 160px; width: auto; }
 .footer .copy { margin: 14px 0 0; font-size: 13px; color: var(--faint); }
 .footer h4 { margin: 0 0 12px; font-size: 14px; font-weight: 400; color: #fff; }
 .footer-grid a { display: block; font-size: 14px; color: #8A8F98; padding: 4px 0; transition: color .2s; }
@@ -481,8 +482,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .notif { position: absolute; left: 0; right: 0; top: 0; display: flex; gap: 11px; align-items: center; padding: 12px 14px; border-radius: 20px; text-align: left;
   background: rgba(38,38,38,.62); backdrop-filter: blur(22px) saturate(1.4); -webkit-backdrop-filter: blur(22px) saturate(1.4); border: 1px solid rgba(255,255,255,.1); box-shadow: 0 12px 40px rgba(0,0,0,.35);
   transform-origin: 50% 0; transition: transform .6s var(--ease), opacity .6s var(--ease); }
-.notif .app { width: 38px; height: 38px; border-radius: 10px; background: #0A0A0A; border: 1px solid rgba(255,255,255,.12); display: grid; place-items: center; flex-shrink: 0; }
-.notif .app img { width: 26px; height: auto; }
+.notif .app { width: 38px; height: 38px; border-radius: 10px; overflow: hidden; flex-shrink: 0; }
+.notif .app img { width: 100%; height: 100%; }
 .notif .txt { flex: 1; min-width: 0; }
 .notif .row { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; }
 .notif .row b { font-weight: 600; }
@@ -706,7 +707,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .faq-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: start; }
 .faq-side { position: sticky; top: 104px; }
 .ask-card { margin-top: 28px; display: flex; align-items: center; gap: 14px; padding: 18px 20px; border-radius: 18px; background: var(--card); border: 1px solid #222; transition: background .3s, color .3s, transform .35s var(--ease); }
-.ask-card img { width: 36px; flex-shrink: 0; }
+.ask-card img { width: 40px; height: 40px; flex-shrink: 0; }
 .ask-card div { flex: 1; display: flex; flex-direction: column; }
 .ask-card b { font-weight: 500; font-size: 15.5px; }
 .ask-card span { font-size: 13px; color: var(--muted); }

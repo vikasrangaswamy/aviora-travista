@@ -38,7 +38,7 @@ Until a key is set, the form validates input and then asks visitors to call or W
 | `public/map` | Self-hosted map data: OpenStreetMap extract of southern Karnataka (`karnataka.pmtiles`), label fonts and map icons |
 | `public/media/video` | Hero reel clips: 1920px desktop `*.mp4`, 720×1280 portrait `*-sm.mp4` for phones, and posters |
 | `public/media/img` | Photos in WebP: full size, plus `-sm` thumbnails |
-| `public/media/brand` | Logo, emblem and favicons |
+| `public/media/brand` | Logos as SVG: white horizontal (header), white stacked (footer), white mark (phone header, intro, form), navy and teal mark (boarding pass) and app icon (favicon, notifications), plus PNG icons |
 | `public/media/clients` | Client logos |
 
 ### Changing content
