@@ -6,12 +6,12 @@ const BASE = import.meta.env.BASE_URL;
 const img = (name, size = '') => `${BASE}media/img/${name}${size ? '-' + size : ''}.webp`;
 
 export const reel = [
-  { key: 'kerala', place: 'Backwaters of Kerala', short: 'Kerala' },
+  { key: 'maldives', place: 'Beach resort, Maldives', short: 'Maldives' },
   { key: 'munnar', place: 'Golden hour over Munnar', short: 'Munnar' },
-  { key: 'taj', place: 'The Taj Mahal, Agra', short: 'Agra' },
-  { key: 'himalaya', place: 'The Himalayas', short: 'Himalaya' },
-  { key: 'hogenakkal', place: 'Hogenakkal Falls', short: 'Hogenakkal' },
-  { key: 'goa', place: 'The coast of Goa', short: 'Goa' },
+  { key: 'jog', place: 'Jog Falls, Karnataka', short: 'Jog Falls' },
+  { key: 'jaipur', place: 'Amber Fort, Jaipur', short: 'Jaipur' },
+  { key: 'switzerland', place: 'Engelberg, Switzerland', short: 'Switzerland' },
+  { key: 'bali', place: 'Uluwatu, Bali', short: 'Bali' },
 ];
 
 export const trips = [
@@ -108,4 +108,5 @@ export const clients = [
   ['c04', 'Bangalore Institute of Technology'], ['c05', 'CMR'], ['c06', 'Rishi Public School'], ['c07', 'Vagdevi Vilas Institutions'],
   ['c08', 'Siddaganga Institute of Technology'], ['c09', 'Mount Carmel College'], ['c10', 'St Joseph’s College of Law'],
   ['c11', 'Partner institution'], ['c12', 'Edify School, Kanakapura Road'], ['c13', 'Global Academy for Learning'],
+  ['c14', 'Leaders’ International School, Gowribidanur'], ['c15', 'Aadya Academy, Gowribidanur'],
 ].map(([file, name]) => ({ src: `${BASE}media/clients/${file}.png`, name }));

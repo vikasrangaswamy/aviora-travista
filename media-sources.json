@@ -59,6 +59,15 @@
   "taj": "https://www.pexels.com/video/19705899/",
   "himalaya": "https://www.pexels.com/video/33059720/",
   "hogenakkal": "https://www.pexels.com/video/33560881/",
-  "goa": "https://www.pexels.com/video/15740825/"
+  "goa": "https://www.pexels.com/video/15740825/",
+  "maldives": "https://www.pexels.com/video/4022224/",
+  "jog": "https://www.pexels.com/video/30719547/",
+  "jaipur": "https://www.pexels.com/video/18983875/",
+  "switzerland": "https://www.pexels.com/video/11316256/",
+  "bali": "https://www.pexels.com/video/36422824/"
+ },
+ "client_logos": {
+  "c14": "https://leadersedu.org/",
+  "c15": "https://aadyagroupofinstitutions.com/"
  }
 }

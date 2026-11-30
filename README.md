@@ -37,13 +37,13 @@ Until a key is set, the form validates input and then asks visitors to call or W
 | `src/enquiry.js` | Enquiry form submission (Web3Forms) |
 | `src/livemap.js`, `src/route.js` | Track My Tour map (MapLibre) and the real Bengaluru → Abbey Falls road route |
 | `public/map` | Self-hosted map data: OpenStreetMap extract of southern Karnataka (`karnataka.pmtiles`), label fonts and map icons |
-| `public/media/video` | Hero reel clips: 1920px desktop `*.mp4`, 720×1280 portrait `*-sm.mp4` for phones, and posters |
+| `public/media/video` | Hero reel clips: desktop `*.mp4` (1440p; Munnar and Jog Falls are 1080p), portrait `*-sm.mp4` for phones (1080×1920; Munnar and Jog Falls are 720×1280), and posters. The kerala, taj, himalaya, hogenakkal and goa photos are section backgrounds |
 | `public/media/img` | Photos in WebP: full size, plus `-sm` thumbnails |
 | `public/media/brand` | Logos as SVG: white horizontal (header), white stacked (footer), white mark (phone header, intro, form), navy and teal mark (boarding pass) and app icon (favicon, notifications), plus PNG icons |
 | `public/media/clients` | Client logos |
 
 ### Changing content
-- **Reel clips:** add `name.mp4` (1920px landscape), `name-sm.mp4` (720×1280 portrait for phones), plus `name.jpg` and `name-sm.jpg` posters to `public/media/video`, then add `{ key: 'name', place: '…', short: '…' }` to `reel` in `src/data.js`.
+- **Reel clips:** add `name.mp4` (1440p landscape if the source allows), `name-sm.mp4` (1080×1920 portrait for phones), plus `name.jpg` and `name-sm.jpg` posters to `public/media/video`, then add `{ key: 'name', place: '…', short: '…' }` to `reel` in `src/data.js`.
 - **Venues and packages:** edit the arrays in `src/data.js`.
 - **Phone numbers, email and address:** search `index.html` for `9686854872` and `avioratravista`.
 
@@ -65,5 +65,5 @@ Photos are from Unsplash and video clips are from Pexels. Both licences allow fr
 
 ## Accessibility and performance
 - Respects `prefers-reduced-motion`: there is no intro, the reel starts paused and scroll effects are turned off.
-- The hero reel pauses when it is scrolled off-screen. Phones get portrait-cropped 720×1280 clips (1–2.4 MB each); desktop clips are 1920px (2.4–5.8 MB).
+- The hero reel pauses when it is scrolled off-screen. Phones get portrait-cropped clips (1–3.7 MB each); desktop clips are 3.8–8.7 MB. Only the current clip and the next one are loaded ahead.
 - Both the modal and the inline form are keyboard-accessible. Escape closes the modal and focus stays inside it while open.

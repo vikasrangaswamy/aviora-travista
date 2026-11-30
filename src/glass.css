@@ -61,7 +61,7 @@
 .nav, .nav.is-solid, .nav.menu-open { top: 12px; border: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; pointer-events: none; }
 .nav-inner, .nav-sheet { pointer-events: auto; }
 .nav-inner {
-  width: calc(100% - 48px); height: 60px; padding: 0 12px 0 22px;
+  width: calc(100% - 48px); max-width: calc(var(--container) - 48px); height: 60px; padding: 0 12px 0 22px;
   border: 1px solid rgb(255 255 255 / .22); border-radius: 999px;
   background: linear-gradient(145deg, rgb(70 70 70 / .42), rgb(20 20 20 / .34));
   -webkit-backdrop-filter: blur(18px) saturate(130%); backdrop-filter: blur(18px) saturate(130%);
@@ -97,8 +97,7 @@
   .chat-card, .form-card, .pl-steps, .includes { border-radius: 26px; }
 }
 @media (max-width: 560px) {
-  .nav-inner { width: calc(100% - 24px); padding: 0 8px 0 16px; }
-  .nav-sheet { left: 12px; right: 12px; }
+  .nav-inner { padding: 0 8px 0 14px; }
 }
 
 /* ---------- Solid fallbacks ----------

@@ -142,6 +142,9 @@ const Reel = (() => {
   const src = (k) => `${BASE}media/video/${k}${small ? '-sm' : ''}.mp4`;
   const poster = (k) => `${BASE}media/video/${k}${small ? '-sm' : ''}.jpg`;
   let idx = -1, active = 0, userPaused = reduced, inView = true, raf = 0;
+  let run = 0;          // id of the latest clip change; older ones are ignored
+  let pending = false;  // a clip change is waiting for its video
+  let blocked = false;  // the browser refused autoplay (e.g. Low Power Mode)
 
   const bars = reel.map((r, i) => {
     const b = h('button', 'reel-bar', `<span class="track"><span class="fill"></span></span>${esc(r.short)}`);
@@ -165,59 +168,119 @@ const Reel = (() => {
     const fill = bars[idx]?.querySelector('.fill');
     if (fill && v.duration) fill.style.transform = `scaleX(${Math.min(1, v.currentTime / v.duration)})`;
     // watchdog: browsers sometimes pause muted autoplay (hidden tab, power saving) — resume it
-    if (++frames % 45 === 0 && !userPaused && inView && v.paused && !v.ended && v.readyState >= 2 && document.visibilityState === 'visible') {
-      v.play().catch(() => {});
+    if (++frames % 45 === 0 && !userPaused && !blocked && !pending && inView && v.paused && !v.ended && v.readyState >= 2 && document.visibilityState === 'visible') {
+      play(v);
     }
     raf = requestAnimationFrame(tick);
   }
 
-  function go(i, fromUser = false) {
-    const n = (i + reel.length) % reel.length;
-    if (n === idx && !fromUser) return;
-    const first = idx === -1;
-    const cur = vids[active];
-    const next = first ? cur : vids[1 - active];
-    const item = reel[n];
-    next.poster = poster(item.key);
-    next.src = src(item.key);
-    next.currentTime = 0;
-    if (fromUser && userPaused) { userPaused = false; toggle.classList.remove('is-paused'); }
-    const start = () => {
-      if (!reduced) gsap.fromTo(next, { scale: 1.045 }, { scale: 1, duration: 7.5, ease: 'none', overwrite: true });
-      if (first) return;
-      next.classList.add('is-active');
-      cur.classList.remove('is-active');
-      setTimeout(() => { cur.pause(); }, 1200);
-      active = 1 - active;
-    };
-    idx = n;
-    bars.forEach((b, j) => {
-      b.classList.toggle('is-active', j === n);
-      b.classList.toggle('is-done', j < n);
-      b.setAttribute('aria-selected', String(j === n));
-      b.querySelector('.fill').style.transform = j < n ? 'scaleX(1)' : 'scaleX(0)';
-    });
-    setCaption(item.place);
-    if (userPaused || !inView) { next.load(); start(); return; }
-    next.play().then(start).catch(start);
+  function syncToggle() {
+    const paused = userPaused || blocked;
+    toggle.classList.toggle('is-paused', paused);
+    toggle.setAttribute('aria-label', paused ? 'Play destination reel' : 'Pause destination reel');
   }
 
-  vids.forEach((v) => v.addEventListener('ended', () => { if (v === vids[active]) go(idx + 1); }));
+  function setBlocked(value) {
+    if (blocked === value) return;
+    blocked = value;
+    syncToggle();
+  }
+
+  function play(v) {
+    return v.play()
+      .then(() => { if (v === vids[active] || pending) setBlocked(false); })
+      .catch((err) => { if (err.name === 'NotAllowedError') setBlocked(true); });
+  }
+
+  // load a clip into a video element (skipped if it's already there)
+  function prepare(v, n) {
+    const { key } = reel[n];
+    if (v.dataset.key === key && !v.error) {
+      if (v.currentTime > 0) v.currentTime = 0;
+      return;
+    }
+    v.dataset.key = key;
+    v.poster = poster(key);
+    v.src = src(key);
+    v.load();
+  }
+
+  // once the current clip has loaded enough, fetch the next one so it can start straight away
+  function preloadNext(id) {
+    setTimeout(() => {
+      if (id !== run || pending) return;
+      const standby = vids[1 - active];
+      standby.pause();
+      if (userPaused || blocked || navigator.connection?.saveData) return;
+      if (!inView || vids[active].readyState < 4) { preloadNext(id); return; }
+      prepare(standby, (idx + 1) % reel.length);
+    }, 1500);
+  }
+
+  function go(i, fromUser = false) {
+    const n = (i + reel.length) % reel.length;
+    const first = idx === -1;
+    if (n === idx && !fromUser) return;
+    const id = ++run;
+    const cur = vids[active];
+    const next = first || n === idx ? cur : vids[1 - active];
+    if (fromUser && userPaused) { userPaused = false; syncToggle(); }
+    pending = true;
+    prepare(next, n);
+
+    // switch when the video plays, or after a moment show its photo while it loads
+    const show = () => {
+      if (id !== run || !pending) return;
+      pending = false;
+      idx = n;
+      bars.forEach((b, j) => {
+        b.classList.toggle('is-active', j === n);
+        b.classList.toggle('is-done', j < n);
+        b.setAttribute('aria-selected', String(j === n));
+        b.querySelector('.fill').style.transform = j < n ? 'scaleX(1)' : 'scaleX(0)';
+      });
+      if (first) placeEl.textContent = reel[n].place; else setCaption(reel[n].place);
+      if (!reduced) gsap.fromTo(next, { scale: 1.045 }, { scale: 1, duration: 7.5, ease: 'none', overwrite: true });
+      if (next !== cur) {
+        next.classList.add('is-active');
+        cur.classList.remove('is-active');
+        active = 1 - active;
+      }
+      preloadNext(id);
+    };
+    if (!userPaused && inView) play(next).then(show);
+    if (first || userPaused || !inView) show(); else setTimeout(show, 1200);
+  }
+
+  vids.forEach((v) => {
+    v.addEventListener('ended', () => { if (v === vids[active] && !pending) go(idx + 1); });
+    // a clip that can't load shows its photo, then the reel moves on
+    v.addEventListener('error', () => {
+      const id = run;
+      setTimeout(() => { if (id === run && v === vids[active] && v.error && !userPaused) go(idx + 1); }, 5000);
+    });
+  });
 
   toggle.addEventListener('click', () => {
     const v = vids[active];
-    userPaused = !userPaused;
-    toggle.classList.toggle('is-paused', userPaused);
-    toggle.setAttribute('aria-label', userPaused ? 'Play destination reel' : 'Pause destination reel');
-    if (userPaused) v.pause(); else v.play().catch(() => {});
+    userPaused = !(userPaused || blocked);
+    if (userPaused) { vids.forEach((x) => x.pause()); } else { play(v); preloadNext(run); }
+    syncToggle();
   });
-  if (reduced) { toggle.classList.add('is-paused'); toggle.setAttribute('aria-label', 'Play destination reel'); }
+  syncToggle();
+
+  // if autoplay was refused, the visitor's first tap or key press starts the reel
+  const retry = (e) => {
+    if (!blocked || userPaused || !inView || e.target.closest?.('[data-hero-bottom]')) return;
+    play(vids[active]).then(() => { if (!blocked) preloadNext(run); });
+  };
+  ['pointerup', 'click', 'keydown'].forEach((type) => document.addEventListener(type, retry));
 
   // pause when the hero is off-screen (saves battery), resume when back
   new IntersectionObserver(([e]) => {
     inView = e.isIntersecting;
     const v = vids[active];
-    if (!inView) v.pause(); else if (!userPaused && idx >= 0) v.play().catch(() => {});
+    if (!inView) v.pause(); else if (!userPaused && !blocked && idx >= 0) play(v);
   }, { threshold: 0.05 }).observe($('.hero'));
 
   return {
@@ -240,15 +303,13 @@ function heroIn() {
     .from('.scroll-cue', { opacity: 0, duration: 0.8 }, 1.1);
   return tl;
 }
-if (reduced) {
-  Reel.start();
-} else {
+Reel.start();
+if (!reduced) {
   lenis?.stop();
   window.scrollTo(0, 0);
   gsap.timeline()
     .to('.intro-mark', { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out' })
     .to('.intro-bar span', { width: '100%', duration: 0.9, ease: 'power2.inOut' }, 0.2)
-    .add(() => Reel.start(), 0.6)
     .to('.intro-mark, .intro-bar', { opacity: 0, y: -10, duration: 0.4, ease: 'power2.in' }, 1.15)
     .to('.intro', { yPercent: -100, duration: 1, ease: 'expo.inOut' }, 1.35)
     .add(heroIn(), 1.65)
@@ -705,6 +766,12 @@ const Drawer = (() => {
   const half = Math.ceil(clients.length / 2);
   fill($('[data-clients-a]'), clients.slice(0, half).concat(clients.slice(half)));
   fill($('[data-clients-b]'), clients.slice(half).concat(clients.slice(0, half)));
+  // native lazy loading misses logos in a moving row, so load them all when the section is near
+  new IntersectionObserver(([e], observer) => {
+    if (!e.isIntersecting) return;
+    $$('.logo-tile img').forEach((img) => { img.loading = 'eager'; });
+    observer.disconnect();
+  }, { rootMargin: '1500px 0px' }).observe($('#clients'));
   const num = $('[data-count]');
   const target = +num.dataset.count;
   if (reduced) { num.textContent = target; return; }
