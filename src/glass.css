@@ -1,0 +1,116 @@
+/* ==========================================================
+   Black Liquid Glass: grey glass panels over darkened travel photos.
+   Loaded after styles.css.
+   ========================================================== */
+:root {
+  --glass: linear-gradient(145deg, rgb(190 190 190 / .2), rgb(190 190 190 / .08) 60%, rgb(190 190 190 / .2));
+  --glass-solid: linear-gradient(145deg, rgb(54 54 54), rgb(30 30 30));
+  --glass-blur: blur(16px) saturate(110%);
+  --glass-edge: inset 1.5px 1.5px 1px -1px rgb(255 255 255 / .62), inset -1.5px -1.5px 1px -1px rgb(255 255 255 / .43), inset 0 0 22px rgb(255 255 255 / .08);
+}
+
+/* ---------- Section photos ----------
+   main.js adds .has-photo just before a section scrolls into view. */
+.section { position: relative; isolation: isolate; }
+.section::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: none center / cover no-repeat;
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 14%, #000 86%, transparent);
+  mask-image: linear-gradient(180deg, transparent, #000 14%, #000 86%, transparent);
+}
+.section.has-photo::before {
+  background-image: linear-gradient(180deg, rgb(0 0 0 / .9) 0, rgb(0 0 0 / .86) 300px, rgb(0 0 0 / .72) 480px, rgb(0 0 0 / .74)), var(--photo);
+}
+#live { --photo: url(/media/video/taj.jpg); }
+#services, #faq { --photo: url(/media/video/himalaya.jpg); }
+#tours { --photo: url(/media/video/hogenakkal.jpg); }
+#packages { --photo: url(/media/video/goa.jpg); }
+#contact { --photo: url(/media/video/kerala.jpg); }
+#plan { --photo: url(/media/video/munnar.jpg); }
+/* these photos have blue skies: black and white keeps the glass neutral */
+#live::before, #services::before, #faq::before { filter: grayscale(1); }
+
+/* ---------- Panels ---------- */
+.chat-card, .bento-card:not(.b-live), .includes, .form-card:not(.modal-card), .pl-steps, .map-panel, .map-chip, .map-clock,
+.action:not(:hover), .address, .ask-card:not(:hover), .faq .faq-item {
+  background: var(--glass);
+  border: 1px solid rgb(255 255 255 / .2);
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-edge), 0 20px 50px rgb(0 0 0 / .4);
+}
+.chat-card, .form-card, .pl-steps, .includes { border-radius: 32px; }
+.chat-head { border-bottom-color: rgb(255 255 255 / .16); }
+.chat-input { color: #F2F2F2; }
+.cm:not(.me), .ctyping, .chat-input, .inc:not(:hover), .pl-opt:not(.is-on), .tour-filter:not(.is-on),
+.action:not(:hover) .a-ic, .medic, .mp-chip, .fields input, .fields select, .fields textarea {
+  background: rgb(255 255 255 / .09);
+  border-color: rgb(255 255 255 / .3);
+}
+.fields select option { background: #1A1A1A; color: #fff; }
+.fields :is(input, select, textarea)::placeholder { color: var(--faint); }
+.fields :is(input, select, textarea):focus { background: rgb(0 0 0 / .35); border-color: #fff; }
+.fields :is(input, select, textarea).is-invalid { border-color: #FF8A80; }
+.bento-card p, .footer-grid a { color: var(--muted); }
+.footer-grid a:hover { color: #fff; }
+.btn-glass, .pill { box-shadow: inset 1px 1px 1px -.5px rgb(255 255 255 / .6), inset -1px -1px 1px -.5px rgb(255 255 255 / .35); }
+
+/* Pop-ups sit over page text, so they stay nearly solid. */
+.modal-card { background: var(--glass-solid); border-color: rgb(255 255 255 / .2); box-shadow: var(--glass-edge), 0 40px 120px rgb(0 0 0 / .7); }
+
+/* ---------- Floating header ---------- */
+.nav, .nav.is-solid, .nav.menu-open { top: 12px; border: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; pointer-events: none; }
+.nav-inner, .nav-sheet { pointer-events: auto; }
+.nav-inner {
+  width: calc(100% - 48px); height: 60px; padding: 0 12px 0 22px;
+  border: 1px solid rgb(255 255 255 / .22); border-radius: 999px;
+  background: linear-gradient(145deg, rgb(70 70 70 / .42), rgb(20 20 20 / .34));
+  -webkit-backdrop-filter: blur(18px) saturate(130%); backdrop-filter: blur(18px) saturate(130%);
+  box-shadow: var(--glass-edge), 0 12px 34px rgb(0 0 0 / .3);
+}
+.nav.is-solid .nav-inner, .nav.menu-open .nav-inner { background: linear-gradient(145deg, rgb(50 50 50 / .78), rgb(20 20 20 / .7)); }
+
+@media (max-width: 1080px) {
+  .nav-sheet {
+    top: 68px; left: 24px; right: 24px; max-height: calc(100svh - 96px); overflow-y: auto;
+    border: 1px solid rgb(255 255 255 / .2); border-radius: 28px;
+    background: var(--glass-solid); -webkit-backdrop-filter: none; backdrop-filter: none;
+    box-shadow: var(--glass-edge), 0 20px 50px rgb(0 0 0 / .5);
+  }
+  .nav-sheet a { border-bottom-color: rgb(255 255 255 / .14); }
+  .nav-sheet a:last-child { border-bottom: 0; }
+}
+
+/* ---------- Phones and tablets ----------
+   Smaller photos, and blur only on the small floating parts. */
+@media (max-width: 900px) {
+  #live { --photo: url(/media/video/taj-sm.jpg); }
+  #services, #faq { --photo: url(/media/video/himalaya-sm.jpg); }
+  #tours { --photo: url(/media/video/hogenakkal-sm.jpg); }
+  #packages { --photo: url(/media/video/goa-sm.jpg); }
+  #contact { --photo: url(/media/video/kerala-sm.jpg); }
+  #plan { --photo: url(/media/video/munnar-sm.jpg); }
+  .chat-card, .bento-card:not(.b-live), .includes, .form-card:not(.modal-card), .pl-steps,
+  .action:not(:hover), .address, .ask-card:not(:hover), .faq .faq-item {
+    background: linear-gradient(145deg, rgb(62 62 62 / .86), rgb(34 34 34 / .82) 60%, rgb(54 54 54 / .86));
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+  .chat-card, .form-card, .pl-steps, .includes { border-radius: 26px; }
+}
+@media (max-width: 560px) {
+  .nav-inner { width: calc(100% - 24px); padding: 0 8px 0 16px; }
+  .nav-sheet { left: 12px; right: 12px; }
+}
+
+/* ---------- Solid fallbacks ----------
+   For browsers without blur, and visitors who ask for less transparency. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .chat-card, .bento-card:not(.b-live), .includes, .form-card:not(.modal-card), .pl-steps, .map-panel, .map-chip, .map-clock,
+  .action:not(:hover), .address, .ask-card:not(:hover), .faq .faq-item, .nav .nav-inner { background: var(--glass-solid); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .chat-card, .bento-card:not(.b-live), .includes, .form-card:not(.modal-card), .pl-steps, .map-panel, .map-chip, .map-clock,
+  .action:not(:hover), .address, .ask-card:not(:hover), .faq .faq-item, .nav .nav-inner {
+    background: #1E1E1E; -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+  .section.has-photo::before { background-image: none; }
+}

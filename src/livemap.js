@@ -20,10 +20,10 @@ function flavor() {
   const f = namedFlavor('dark');
   return {
     ...f,
-    background: '#0B0D10', earth: '#111317',
-    water: '#0F2A44',
-    park_a: '#11261B', park_b: '#132A1E', wood_a: '#10251A', wood_b: '#12291D', scrub_a: '#141F17', scrub_b: '#152118',
-    landcover: { ...f.landcover, forest: '#0F2419', grassland: '#132019', farmland: '#131B16', scrub: '#141D16', urban_area: '#1A1B1F', barren: '#18191A' },
+    background: '#0A0A0A', earth: '#121212',
+    water: '#2A2C2E',
+    park_a: '#171A18', park_b: '#191C1A', wood_a: '#161917', wood_b: '#181B19', scrub_a: '#151715', scrub_b: '#171917',
+    landcover: { ...f.landcover, forest: '#161917', grassland: '#161816', farmland: '#151615', scrub: '#151715', urban_area: '#1B1B1B', barren: '#181818' },
     highway: '#5A5F66', highway_casing_early: '#0B0D10', highway_casing_late: '#0B0D10',
     major: '#3C4046', minor_a: '#26292E', minor_b: '#26292E',
     railway: '#2E3238', boundaries: '#3A3F46',

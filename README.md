@@ -30,7 +30,8 @@ Until a key is set, the form validates input and then asks visitors to call or W
 | Path | What it is |
 |---|---|
 | `index.html` | All page markup and copy (sections in page order) |
-| `src/styles.css` | Design tokens and every style (dark theme, x.ai-inspired) |
+| `src/styles.css` | Design tokens, layout and base styles |
+| `src/glass.css` | Black Liquid Glass theme: panels, section photos, floating header, phone and solid fallbacks |
 | `src/main.js` | Hero video reel, scroll animations, tabs, packages, FAQ, modal |
 | `src/data.js` | Editable content: reel clips, tour categories and venues, packages, client logos |
 | `src/enquiry.js` | Enquiry form submission (Web3Forms) |

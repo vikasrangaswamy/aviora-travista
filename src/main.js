@@ -24,7 +24,7 @@ if (!reduced) {
   gsap.ticker.lagSmoothing(0);
 }
 const scrollToTarget = (target) => {
-  if (lenis) lenis.scrollTo(target, { offset: target === 0 ? 0 : -64, duration: 1.4 });
+  if (lenis) lenis.scrollTo(target, { offset: target === 0 ? 0 : -72, duration: 1.4 });
   else if (target === 0) window.scrollTo(0, 0);
   else target.scrollIntoView();
 };
@@ -68,6 +68,16 @@ function splitWords(el) {
 const h = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
 const BASE = import.meta.env.BASE_URL;
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+/* ----------------------------------------------------------------
+   Section photos behind the glass: load each one just before it's needed
+---------------------------------------------------------------- */
+const photoObserver = new IntersectionObserver((entries) => entries.forEach((e) => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add('has-photo');
+  photoObserver.unobserve(e.target);
+}), { rootMargin: '800px 0px' });
+$$('.section:not(#clients)').forEach((el) => photoObserver.observe(el));
 
 /* ----------------------------------------------------------------
    Navigation
