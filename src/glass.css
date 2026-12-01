@@ -81,19 +81,15 @@
 }
 
 /* ---------- Phones and tablets ----------
-   Smaller photos, and blur only on the small floating parts. */
+   The same glass as desktop, with smaller photos and a slightly lighter blur to help scrolling. */
 @media (max-width: 900px) {
+  :root { --glass-blur: blur(12px) saturate(110%); }
   #live { --photo: url(/media/video/taj-sm.jpg); }
   #services, #faq { --photo: url(/media/video/himalaya-sm.jpg); }
   #tours { --photo: url(/media/video/hogenakkal-sm.jpg); }
   #packages { --photo: url(/media/video/goa-sm.jpg); }
   #contact { --photo: url(/media/video/kerala-sm.jpg); }
   #plan { --photo: url(/media/video/munnar-sm.jpg); }
-  .chat-card, .bento-card:not(.b-live), .includes, .form-card:not(.modal-card), .pl-steps,
-  .action:not(:hover), .address, .ask-card:not(:hover), .faq .faq-item {
-    background: linear-gradient(145deg, rgb(62 62 62 / .86), rgb(34 34 34 / .82) 60%, rgb(54 54 54 / .86));
-    -webkit-backdrop-filter: none; backdrop-filter: none;
-  }
   .chat-card, .form-card, .pl-steps, .includes { border-radius: 26px; }
 }
 @media (max-width: 560px) {
