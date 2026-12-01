@@ -811,17 +811,23 @@ const plan = {};
     { label: 'Family & friends', short: 'Family', type: null },
   ];
   const TO = [
-    { name: 'Coorg', code: 'CRG' }, { name: 'Mysuru', code: 'MYS' }, { name: 'Kerala', code: 'COK' }, { name: 'Goa', code: 'GOI' },
+    // Karnataka
+    { name: 'Coorg', code: 'CRG' }, { name: 'Mysuru', code: 'MYS' }, { name: 'Chikkamagaluru', code: 'CKM' }, { name: 'Hampi', code: 'HMP' },
+    { name: 'Gokarna', code: 'GOK' }, { name: 'Dandeli', code: 'DND' }, { name: 'Sakleshpur', code: 'SKP' }, { name: 'Murudeshwara', code: 'MDW' },
+    { name: 'Udupi', code: 'UDP' }, { name: 'Beluru · Halebidu', code: 'BEL' },
+    // Rest of India and abroad
+    { name: 'Kerala', code: 'COK' }, { name: 'Goa', code: 'GOI' },
     { name: 'Delhi · Agra', code: 'AGR' }, { name: 'Manali', code: 'KUU' }, { name: 'Singapore', code: 'SIN', intl: true }, { name: 'Dubai', code: 'DXB', intl: true },
   ];
   const now = new Date();
-  const WHEN = Array.from({ length: 6 }, (_, i) => {
-    const d = new Date(now.getFullYear(), now.getMonth() + 1 + i, 1);
+  // 12 months, starting with this one
+  const WHEN = Array.from({ length: 12 }, (_, i) => {
+    const d = new Date(now.getFullYear(), now.getMonth() + i, 1);
     return { label: d.toLocaleString('en-GB', { month: 'short' }) + (i === 0 || d.getMonth() === 0 ? ` ’${String(d.getFullYear()).slice(2)}` : ''),
       flap: `${d.toLocaleString('en-GB', { month: 'short' }).toUpperCase()} ${d.getFullYear()}`,
       value: `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}` };
   });
-  const state = { who: 0, to: 0, when: 0, size: 40 };
+  const state = { who: 0, to: 0, when: 1, size: 40 }; // starts on next month
 
   const groups = {};
   [['who', WHO.map((w) => w.label)], ['to', TO.map((t) => t.name)], ['when', WHEN.map((w) => w.label)]].forEach(([key, labels]) => {
@@ -868,7 +874,7 @@ const plan = {};
     flap(f('size'), String(state.size).padStart(3, '0'), instant || changed === 'size');
     flap(f('when'), when.flap, instant);
     flap(f('cls'), to.intl ? 'ABROAD' : 'DOMESTIC', instant);
-    const code = `AVT-${(hash(`${state.who}${state.to}${state.when}${state.size}`) % 9000 + 1000)}`;
+    const code = `AVT-${(hash(`${state.who}-${state.to}-${state.when}-${state.size}`) % 9000 + 1000)}`;
     flap(f('code'), code, instant || changed === 'size');
     drawBarcode(hash(code));
     Object.assign(plan, {
