@@ -1,7 +1,7 @@
 // Content for the interactive sections. Venue and package names come from the
 // Aviora Travista brochure (spellings corrected).
 
-// public files live under Vite's base URL ('/' locally, '/aviora-travista/' on GitHub Pages)
+// public files live under Vite's base URL ('/' unless BASE_PATH is set)
 const BASE = import.meta.env.BASE_URL;
 const img = (name, size = '') => `${BASE}media/img/${name}${size ? '-' + size : ''}.webp`;
 

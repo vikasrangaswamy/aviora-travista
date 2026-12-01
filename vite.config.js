@@ -1,8 +1,7 @@
 import { defineConfig } from 'vite';
 
 export default defineConfig({
-  // GitHub Pages serves the site from /aviora-travista/; the deploy workflow sets BASE_PATH.
-  // Other hosts (Netlify, Vercel, a custom domain) serve from the root, so the default is '/'.
+  // avioratravista.com serves the site from the root. To host it under a sub-path, set BASE_PATH (e.g. /aviora-travista/).
   base: process.env.BASE_PATH || '/',
   worker: { format: 'es' },
   build: {

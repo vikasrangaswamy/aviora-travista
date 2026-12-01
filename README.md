@@ -21,9 +21,9 @@ Until a key is set, the form validates input and then asks visitors to call or W
 
 ## Deploy
 
-**GitHub Pages (current):** every push to `main` runs `.github/workflows/deploy.yml`, which builds the site and publishes it to https://vikasrangaswamy.github.io/aviora-travista/. To switch on the enquiry form there, add a repository secret named `WEB3FORMS_KEY` (Settings → Secrets and variables → Actions), then re-run the workflow.
+**GitHub Pages (current):** every push to `main` runs `.github/workflows/deploy.yml`, which builds the site and publishes it to https://avioratravista.com. The custom domain is set under Settings → Pages (a `CNAME` file isn't needed), and its DNS is managed in Cloudflare. To switch on the enquiry form there, add a repository secret named `WEB3FORMS_KEY` (Settings → Secrets and variables → Actions), then re-run the workflow.
 
-**Any other static host** (Netlify, Vercel, Cloudflare Pages or a custom domain) works too. Use build command `npm run build` and publish directory `dist`, and leave `BASE_PATH` unset so the site is served from the root. If the address changes, update the `og:image` URL in `index.html`.
+**Any other static host** (Netlify, Vercel or Cloudflare Pages) works too. Use build command `npm run build` and publish directory `dist`, and leave `BASE_PATH` unset so the site is served from the root. If the address changes, update the `canonical`, `og:url` and `og:image` URLs in `index.html`.
 
 ## Where things live
 
